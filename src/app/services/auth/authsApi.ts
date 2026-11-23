@@ -1,15 +1,10 @@
 import axios from 'axios';
 import { BASE_URL } from '../constants';
+import { User } from '@/sharedTypes/sharedTypes';
 
 type AuthUserProps = {
   email: string;
   password: string;
-};
-
-type AuthUserReturn = {
-  email: string;
-  username: string;
-  _id: number;
 };
 
 type RegisterUserProps = {
@@ -20,7 +15,7 @@ type RegisterUserProps = {
 
 type RegisterUserReturn = {
   message: string;
-  result: AuthUserReturn;
+  result: User;
   success: boolean;
 };
 
@@ -29,9 +24,9 @@ type Tokens = {
   refresh: string;
 };
 
-export const authUser = (data: AuthUserProps): Promise<AuthUserReturn> => {
+export const authUser = (data: AuthUserProps): Promise<User> => {
   return axios
-    .post<AuthUserReturn>(BASE_URL + '/user/login/', data, {
+    .post<User>(BASE_URL + '/user/login/', data, {
       headers: {
         'content-type': 'application/json',
       },
@@ -48,9 +43,13 @@ export const getTokens = (data: AuthUserProps): Promise<Tokens> => {
         'content-type': 'application/json',
       },
     })
-    .then((respone) => {
-      return respone.data;
-    });
+    .then((respone) => respone.data);
+};
+
+export const refreshToken = (data: createUserProp): Promise<Tokens> => {
+  return axios
+    .post(BASE_URL + '/user/token/refresh', data)
+    .then((respone) => respone.data);
 };
 
 export const registerUser = (

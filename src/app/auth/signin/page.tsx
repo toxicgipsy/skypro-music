@@ -9,6 +9,9 @@ import { ChangeEvent, MouseEvent, useState } from 'react';
 import { AxiosError } from 'axios';
 import { useRouter } from 'next/navigation';
 import { toast } from 'react-toastify';
+import { useAppDispatch } from '@/store/store';
+import { setAuth } from '@/store/features/authSlice';
+import { access } from 'fs';
 
 const Signin = () => {
   const [email, setEmail] = useState('');
@@ -16,6 +19,7 @@ const Signin = () => {
   const [errorMessage, setErrorMassage] = useState('');
   const [isLoading, setIsLoading] = useState(false);
   const router = useRouter();
+  const dispatch = useAppDispatch();
 
   const onChangeMail = (e: ChangeEvent<HTMLInputElement>) => {
     setEmail(e.target.value);
@@ -41,7 +45,9 @@ const Signin = () => {
         localStorage.setItem('user', JSON.stringify(user));
         localStorage.setItem('access', token.access);
         localStorage.setItem('refresh', token.refresh);
-
+        dispatch(
+          setAuth({ user: user, access: token.access, refresh: token.refresh }),
+        );
         router.push('/music/main/');
       })
       .catch((error) => {

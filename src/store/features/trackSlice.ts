@@ -13,6 +13,7 @@ const initialState: initialStateType = {
   currentTrack: null,
   isPlaying: false,
   playlist: [],
+  favariteTracks: [],
   isShuffle: false,
   shuffledPlaylist: [],
 };
@@ -30,6 +31,12 @@ const trackSlice = createSlice({
     },
     setIsPlaying: (state, action: PayloadAction<boolean>) => {
       state.isPlaying = action.payload;
+    },
+    setFavariteTracks: (state, action: PayloadAction<Track[]>) => {
+      state.favariteTracks = action.payload;
+    },
+    addLikedTracks: (state, action: PayloadAction<Track[]>) => {
+      state.favariteTracks = [...state.favariteTracks, action.payload];
     },
     toggleShuffle: (state) => {
       if (!state.isShuffle) {
@@ -110,5 +117,7 @@ export const {
   setNextTrack,
   toggleShuffle,
   setPreviousTrack,
+  setFavariteTracks,
+  addLikedTracks,
 } = trackSlice.actions;
 export const trackSliceReducer = trackSlice.reducer;

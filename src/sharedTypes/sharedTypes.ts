@@ -31,6 +31,12 @@ export type CenterblockProps = {
   message?: string;
 };
 
+export type User = {
+  _id: number;
+  email: string;
+  username: string;
+};
+
 export type FilterKey = 'author' | 'genre';
 
 export type FilterName = 'author' | 'year' | 'genre';
