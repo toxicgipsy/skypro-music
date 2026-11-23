@@ -6,9 +6,7 @@ import { useEffect } from 'react';
 const AuthInitializer = () => {
   const dispatch = useAppDispatch();
 
-  useEffect(() => {
-     
-  }, []);
+  useEffect(() => {}, []);
 };
 
 export default AuthInitializer;
