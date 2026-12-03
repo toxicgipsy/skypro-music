@@ -3,11 +3,11 @@
 import Centerblock from '@components/Centerblock/Centerblock';
 import { useEffect, useState } from 'react';
 import { Track } from '@/sharedTypes/sharedTypes';
-import { AxiosError } from 'axios';
 import { getTracks } from '@/app/services/tracks/tracksApi';
 import { toast } from 'react-toastify';
 import { initializeLikeCounts } from '@/store/features/trackSlice';
 import { useAppDispatch, useAppSelector } from '@/store/store';
+import getApiErrorMessage from '@/utils/getApiErrorMessage';
 
 const Home = () => {
   const [tracks, setTracks] = useState<Track[]>([]);
@@ -24,21 +24,9 @@ const Home = () => {
         setTracks(response);
         dispatch(initializeLikeCounts(response));
       })
-      .catch((error) => {
+      .catch((error: unknown) => {
         if (!active) return;
-        if (error instanceof AxiosError) {
-          if (error.response) {
-            toast.error(
-              error.response.data?.message || 'Не удалось выполнить запрос',
-            );
-          } else if (error.request) {
-            toast.error('Не удалось связаться с сервером');
-          } else {
-            toast.error('Неизвестная ошибка');
-          }
-        } else {
-          toast.error('Неизвестная ошибка');
-        }
+        toast.error(getApiErrorMessage(error));
       })
       .finally(() => {
         if (active) {
