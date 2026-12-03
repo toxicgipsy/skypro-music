@@ -30,8 +30,13 @@
 }
 
 .content__title {
+  overflow: hidden;
+  scrollbar-gutter: stable;
+  padding-right: 20px;
   display: grid;
-  grid-template-columns: minmax(0, 447fr) minmax(0, 321fr) minmax(0, 245fr) 90px;
+  grid-template-columns:
+    minmax(0, 447fr) minmax(0, 321fr) minmax(0, 245fr)
+    140px;
   gap: 16px;
   -webkit-box-orient: horizontal;
   -webkit-box-direction: normal;

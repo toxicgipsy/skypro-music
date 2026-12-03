@@ -3,50 +3,25 @@
 import classNames from 'classnames';
 import styles from './Sidebar.module.css';
 import SelectionCard from '../SelectionCard/SelectionCard';
-import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { useAppDispatch } from '@/store/store';
-import { resetPlayer } from '@/store/features/trackSlice';
+import { useAppDispatch, useAppSelector } from '@/store/store';
+import clearSession from '@/utils/clearSession';
 
 const Sidebar = () => {
-  const [userName, setUserName] = useState<string | null>(null);
   const router = useRouter();
   const dispatch = useAppDispatch();
-
-  useEffect(() => {
-    try {
-      const savedUsername = localStorage.getItem('user');
-      if (!savedUsername) return;
-      const user: unknown = JSON.parse(savedUsername);
-
-      if (
-        user !== null &&
-        typeof user === 'object' &&
-        'username' in user &&
-        typeof user.username === 'string'
-      ) {
-        setUserName(user.username);
-      }
-    } catch (error) {
-      setUserName(null);
-    }
-  }, []);
+  const user = useAppSelector((state) => state.auth.user);
 
   const handleLogout = () => {
-    localStorage.removeItem('user');
-    localStorage.removeItem('access');
-    localStorage.removeItem('refresh');
-
-    dispatch(resetPlayer());
-    setUserName(null);
-    router.replace('/auth/signin');
+    clearSession(dispatch);
+    router.replace('/music/main');
   };
 
   return (
     <div className={classNames(styles.main__sidebar)}>
       <div className={styles.sidebar__personal}>
         <p className={styles.sidebar__personal_name}>
-          {userName ?? 'Посетитель'}
+          {user?.username ?? 'Посетитель'}
         </p>
         <button
           type="button"

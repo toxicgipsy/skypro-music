@@ -293,6 +293,42 @@
   stroke: #696969;
 }
 
+.likeActive {
+  fill: #b672ff;
+  stroke: #b672ff;
+}
+
+.likeButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  flex-shrink: 0;
+  padding: 5px;
+  background: transparent;
+  border: none;
+  color: #b0b0b0;
+  font: inherit;
+  font-size: 12px;
+  line-height: 20px;
+  cursor: pointer;
+}
+
+.likeButton svg {
+  flex-shrink: 0;
+}
+
+.likeCount {
+  min-width: 3ch;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.likeButton:disabled {
+  opacity: 0.5;
+  cursor: wait;
+}
+
 .track_play__dislike {
   margin-left: 28.5px;
 }

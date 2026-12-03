@@ -8,7 +8,7 @@ export type Track = {
   album: string;
   logo: string | null;
   track_file: string;
-  stared_user: number[];
+  staredUser: number[];
 };
 
 export type FilterProps = {
@@ -29,6 +29,12 @@ export type CenterblockProps = {
   title?: string;
   isLoading?: boolean;
   message?: string;
+};
+
+export type User = {
+  _id: number;
+  email: string;
+  username: string;
 };
 
 export type FilterKey = 'author' | 'genre';

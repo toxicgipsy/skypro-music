@@ -1,15 +1,10 @@
 import axios from 'axios';
 import { BASE_URL } from '../constants';
+import { User } from '@/sharedTypes/sharedTypes';
 
 type AuthUserProps = {
   email: string;
   password: string;
-};
-
-type AuthUserReturn = {
-  email: string;
-  username: string;
-  _id: number;
 };
 
 type RegisterUserProps = {
@@ -20,7 +15,7 @@ type RegisterUserProps = {
 
 type RegisterUserReturn = {
   message: string;
-  result: AuthUserReturn;
+  result: User;
   success: boolean;
 };
 
@@ -29,15 +24,23 @@ type Tokens = {
   refresh: string;
 };
 
-export const authUser = (data: AuthUserProps): Promise<AuthUserReturn> => {
+type RefreshTokenRequest = {
+  refresh: string;
+};
+
+type RefreshTokenResponse = {
+  access: string;
+};
+
+export const authUser = (data: AuthUserProps): Promise<User> => {
   return axios
-    .post<AuthUserReturn>(BASE_URL + '/user/login/', data, {
+    .post<User>(BASE_URL + '/user/login/', data, {
       headers: {
         'content-type': 'application/json',
       },
     })
-    .then((respone) => {
-      return respone.data;
+    .then((response) => {
+      return response.data;
     });
 };
 
@@ -48,9 +51,15 @@ export const getTokens = (data: AuthUserProps): Promise<Tokens> => {
         'content-type': 'application/json',
       },
     })
-    .then((respone) => {
-      return respone.data;
-    });
+    .then((response) => response.data);
+};
+
+export const refreshToken = (
+  data: RefreshTokenRequest,
+): Promise<RefreshTokenResponse> => {
+  return axios
+    .post<RefreshTokenResponse>(BASE_URL + '/user/token/refresh/', data)
+    .then((response) => response.data);
 };
 
 export const registerUser = (
@@ -62,7 +71,7 @@ export const registerUser = (
         'content-type': 'application/json',
       },
     })
-    .then((respone) => {
-      return respone.data;
+    .then((response) => {
+      return response.data;
     });
 };

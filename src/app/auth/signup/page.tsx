@@ -1,6 +1,5 @@
 'use client';
 
-import { AxiosError } from 'axios';
 import styles from './signup.module.css';
 import classNames from 'classnames';
 import Image from 'next/image';
@@ -9,12 +8,13 @@ import { useRouter } from 'next/navigation';
 import { ChangeEvent, MouseEvent, useState } from 'react';
 import { registerUser } from '@/app/services/auth/authsApi';
 import { toast } from 'react-toastify';
+import getApiErrorMessage from '@/utils/getApiErrorMessage';
 
 const Signup = () => {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [repeatPassword, setRepeatPassword] = useState('');
-  const [errorMessage, setErrorMassage] = useState('');
+  const [errorMessage, setErrorMessage] = useState('');
   const [isLoading, setIsLoading] = useState(false);
   const router = useRouter();
 
@@ -29,12 +29,12 @@ const Signup = () => {
   };
   const onSubmit = (e: MouseEvent<HTMLButtonElement>) => {
     e.preventDefault();
-    setErrorMassage('');
+    setErrorMessage('');
     if (!email.trim() || !password.trim() || !repeatPassword.trim()) {
-      return setErrorMassage('Заполните все поля');
+      return setErrorMessage('Заполните все поля');
     }
     if (password !== repeatPassword) {
-      return setErrorMassage('Пароли не совпадают');
+      return setErrorMessage('Пароли не совпадают');
     }
     setIsLoading(true);
 
@@ -44,19 +44,7 @@ const Signup = () => {
         router.push('/auth/signin');
       })
       .catch((error) => {
-        if (error instanceof AxiosError) {
-          if (error.response) {
-            toast.error(
-              error.response.data?.message || 'Не удалось выполнить запрос',
-            );
-          } else if (error.request) {
-            toast.error('Не удалось связаться с сервером');
-          } else {
-            toast.error('Неизвестная ошибка');
-          }
-        } else {
-          toast.error('Неизвестная ошибка');
-        }
+        toast.error(getApiErrorMessage(error));
       })
       .finally(() => {
         setIsLoading(false);
