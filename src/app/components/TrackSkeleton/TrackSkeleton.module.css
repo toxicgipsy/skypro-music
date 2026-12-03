@@ -1,6 +1,9 @@
 .row {
   display: grid;
-  grid-template-columns: minmax(0, 447fr) minmax(0, 321fr) minmax(0, 245fr) 90px;
+  grid-template-columns: minmax(0, 447fr) minmax(0, 321fr) minmax(
+      0,
+      245fr
+    ) 140px;
   align-items: center;
   justify-content: space-between;
   width: 100%;

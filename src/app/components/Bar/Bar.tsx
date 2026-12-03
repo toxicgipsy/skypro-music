@@ -12,6 +12,7 @@ import {
 } from '@/store/features/trackSlice';
 import ProgressBar from '../ProgressBar/ProgressBar';
 import { getTimePanel } from '@/utils/helper';
+import useLikeTrack from '@/hooks/useLikeTrack';
 
 const Bar = () => {
   const audioRef = useRef<HTMLAudioElement | null>(null);
@@ -24,6 +25,8 @@ const Bar = () => {
   const [volume, setVolume] = useState(100);
   const [currentTime, setCurrentTime] = useState(0);
   const [duration, setDuration] = useState(0);
+  const { isLiked, isLoading, toggleLike, likeCount } =
+    useLikeTrack(currentTrack);
 
   useEffect(() => {
     const audio = audioRef.current;
@@ -115,7 +118,7 @@ const Bar = () => {
     }
   };
 
-  const onChangeProgess = (e: ChangeEvent<HTMLInputElement>) => {
+  const onChangeProgress = (e: ChangeEvent<HTMLInputElement>) => {
     if (audioRef.current) {
       const inputTime = Number(e.target.value);
       audioRef.current.currentTime = inputTime;
@@ -157,12 +160,12 @@ const Bar = () => {
           step={0.1}
           disabled={!isLoadedTrack}
           value={currentTime}
-          onChange={onChangeProgess}
+          onChange={onChangeProgress}
         />
       </div>
       <div className={styles.bar__content}>
         <div className={styles.bar__player_block}>
-          <div className={classNames(styles.bar__player, styles.player)}>
+          <div className={classNames(styles.bar__player)}>
             <div className={styles.player__controls}>
               <div
                 onClick={onPreviousTrack}
@@ -257,16 +260,27 @@ const Bar = () => {
                 </div>
               </div>
               <div className={styles.track_play__like_dis}>
-                <div
+                <button
                   className={classNames(
+                    styles.likeButton,
                     styles.track_play__like,
                     styles._btn_icon,
                   )}
+                  type="button"
+                  disabled={isLoading}
+                  aria-pressed={isLiked}
+                  aria-label={
+                    isLiked ? 'Убрать из избранного' : 'Добавить в избранное'
+                  }
+                  onClick={toggleLike}
                 >
-                  <svg className={styles.track_play__like_svg}>
+                  <svg
+                    className={`${styles.track_play__like_svg} ${isLiked ? styles.likeActive : ''}`}
+                  >
                     <use href="/img/icon/sprite.svg#icon-like" />
                   </svg>
-                </div>
+                  <span className={styles.likeCount}>{likeCount}</span>
+                </button>
               </div>
             </div>
           </div>
@@ -277,12 +291,9 @@ const Bar = () => {
                   <use href="/img/icon/sprite.svg#icon-volume" />
                 </svg>
               </div>
-              <div className={classNames(styles.volume__progress, styles._btn)}>
+              <div className={classNames(styles.volume__progress)}>
                 <input
-                  className={classNames(
-                    styles.volume__progress_line,
-                    styles._btn,
-                  )}
+                  className={classNames(styles.volume__progress_line)}
                   type="range"
                   min={0}
                   max={100}

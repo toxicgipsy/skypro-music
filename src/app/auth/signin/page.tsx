@@ -11,12 +11,11 @@ import { useRouter } from 'next/navigation';
 import { toast } from 'react-toastify';
 import { useAppDispatch } from '@/store/store';
 import { setAuth } from '@/store/features/authSlice';
-import { access } from 'fs';
 
 const Signin = () => {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
-  const [errorMessage, setErrorMassage] = useState('');
+  const [errorMessage, setErrorMessage] = useState('');
   const [isLoading, setIsLoading] = useState(false);
   const router = useRouter();
   const dispatch = useAppDispatch();
@@ -29,9 +28,9 @@ const Signin = () => {
   };
   const onSubmit = (e: MouseEvent<HTMLButtonElement>) => {
     e.preventDefault();
-    setErrorMassage('');
+    setErrorMessage('');
     if (!email.trim() || !password.trim()) {
-      return setErrorMassage('Заполните все поля');
+      return setErrorMessage('Заполните все поля');
     }
     setIsLoading(true);
 

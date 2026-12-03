@@ -5,8 +5,7 @@ import styles from './Sidebar.module.css';
 import SelectionCard from '../SelectionCard/SelectionCard';
 import { useRouter } from 'next/navigation';
 import { useAppDispatch, useAppSelector } from '@/store/store';
-import { resetPlayer } from '@/store/features/trackSlice';
-import { resetAuth } from '@/store/features/authSlice';
+import clearSession from '@/utils/clearSession';
 
 const Sidebar = () => {
   const router = useRouter();
@@ -14,11 +13,7 @@ const Sidebar = () => {
   const user = useAppSelector((state) => state.auth.user);
 
   const handleLogout = () => {
-    localStorage.removeItem('user');
-    localStorage.removeItem('access');
-    localStorage.removeItem('refresh');
-    dispatch(resetAuth());
-    dispatch(resetPlayer());
+    clearSession(dispatch);
     router.replace('/music/main');
   };
 

@@ -24,6 +24,14 @@ type Tokens = {
   refresh: string;
 };
 
+type RefreshTokenRequest = {
+  refresh: string;
+};
+
+type RefreshTokenResponse = {
+  access: string;
+};
+
 export const authUser = (data: AuthUserProps): Promise<User> => {
   return axios
     .post<User>(BASE_URL + '/user/login/', data, {
@@ -31,8 +39,8 @@ export const authUser = (data: AuthUserProps): Promise<User> => {
         'content-type': 'application/json',
       },
     })
-    .then((respone) => {
-      return respone.data;
+    .then((response) => {
+      return response.data;
     });
 };
 
@@ -43,13 +51,15 @@ export const getTokens = (data: AuthUserProps): Promise<Tokens> => {
         'content-type': 'application/json',
       },
     })
-    .then((respone) => respone.data);
+    .then((response) => response.data);
 };
 
-export const refreshToken = (data: createUserProp): Promise<Tokens> => {
+export const refreshToken = (
+  data: RefreshTokenRequest,
+): Promise<RefreshTokenResponse> => {
   return axios
-    .post(BASE_URL + '/user/token/refresh', data)
-    .then((respone) => respone.data);
+    .post<RefreshTokenResponse>(BASE_URL + '/user/token/refresh/', data)
+    .then((response) => response.data);
 };
 
 export const registerUser = (
@@ -61,7 +71,7 @@ export const registerUser = (
         'content-type': 'application/json',
       },
     })
-    .then((respone) => {
-      return respone.data;
+    .then((response) => {
+      return response.data;
     });
 };

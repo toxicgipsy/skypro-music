@@ -8,7 +8,7 @@ export type Track = {
   album: string;
   logo: string | null;
   track_file: string;
-  stared_user: number[];
+  staredUser: number[];
 };
 
 export type FilterProps = {
