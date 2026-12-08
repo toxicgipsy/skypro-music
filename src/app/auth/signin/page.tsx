@@ -6,16 +6,19 @@ import classNames from 'classnames';
 import Image from 'next/image';
 import Link from 'next/link';
 import { ChangeEvent, MouseEvent, useState } from 'react';
-import { AxiosError } from 'axios';
 import { useRouter } from 'next/navigation';
 import { toast } from 'react-toastify';
+import { useAppDispatch } from '@/store/store';
+import { setAuth } from '@/store/features/authSlice';
+import getApiErrorMessage from '@/utils/getApiErrorMessage';
 
 const Signin = () => {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
-  const [errorMessage, setErrorMassage] = useState('');
+  const [errorMessage, setErrorMessage] = useState('');
   const [isLoading, setIsLoading] = useState(false);
   const router = useRouter();
+  const dispatch = useAppDispatch();
 
   const onChangeMail = (e: ChangeEvent<HTMLInputElement>) => {
     setEmail(e.target.value);
@@ -25,9 +28,9 @@ const Signin = () => {
   };
   const onSubmit = (e: MouseEvent<HTMLButtonElement>) => {
     e.preventDefault();
-    setErrorMassage('');
+    setErrorMessage('');
     if (!email.trim() || !password.trim()) {
-      return setErrorMassage('Заполните все поля');
+      return setErrorMessage('Заполните все поля');
     }
     setIsLoading(true);
 
@@ -41,23 +44,13 @@ const Signin = () => {
         localStorage.setItem('user', JSON.stringify(user));
         localStorage.setItem('access', token.access);
         localStorage.setItem('refresh', token.refresh);
-
+        dispatch(
+          setAuth({ user: user, access: token.access, refresh: token.refresh }),
+        );
         router.push('/music/main/');
       })
       .catch((error) => {
-        if (error instanceof AxiosError) {
-          if (error.response) {
-            toast.error(
-              error.response.data?.message || 'Не удалось выполнить запрос',
-            );
-          } else if (error.request) {
-            toast.error('Не удалось связаться с сервером');
-          } else {
-            toast.error('Неизвестная ошибка');
-          }
-        } else {
-          toast.error('Неизвестная ошибка');
-        }
+        toast.error(getApiErrorMessage(error));
       })
       .finally(() => {
         setIsLoading(false);

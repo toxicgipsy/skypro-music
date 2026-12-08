@@ -9,12 +9,14 @@ import {
   setIsPlaying,
 } from '@/store/features/trackSlice';
 import { useAppDispatch, useAppSelector } from '@/store/store';
+import useLikeTrack from '@/hooks/useLikeTrack';
 
 const Track = ({ track, playlist }: TrackProps) => {
   const dispatch = useAppDispatch();
   const currentTrack = useAppSelector((state) => state.tracks.currentTrack);
   const isPlaying = useAppSelector((state) => state.tracks.isPlaying);
   const isCurrentTrack = currentTrack?._id === track._id;
+  const { isLiked, isLoading, toggleLike, likeCount } = useLikeTrack(track);
 
   const onClickTrack = () => {
     dispatch(setCurrentTrack(track));
@@ -49,9 +51,26 @@ const Track = ({ track, playlist }: TrackProps) => {
           <span className={styles.track__album_link}>{track.album}</span>
         </div>
         <div className={styles.track__time}>
-          <svg className={styles.track__time_svg}>
-            <use href="/img/icon/sprite.svg#icon-like" />
-          </svg>
+          <button
+            className={styles.likeButton}
+            type="button"
+            disabled={isLoading}
+            aria-pressed={isLiked}
+            aria-label={
+              isLiked ? 'Убрать из избранного' : 'Добавить в избранное'
+            }
+            onClick={(event) => {
+              event.stopPropagation();
+              toggleLike();
+            }}
+          >
+            <svg
+              className={`${styles.track__time_svg} ${isLiked ? styles.likeActive : ''}`}
+            >
+              <use href="/img/icon/sprite.svg#icon-like" />
+            </svg>
+            <span className={styles.likeCount}>{likeCount}</span>
+          </button>
           <span className={styles.track__time_text}>
             {formatTime(track.duration_in_seconds)}
           </span>

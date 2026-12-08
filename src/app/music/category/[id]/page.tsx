@@ -3,9 +3,11 @@
 import Centerblock from '@/app/components/Centerblock/Centerblock';
 import { getTracks, getSelection } from '@/app/services/tracks/tracksApi';
 import { Track } from '@/sharedTypes/sharedTypes';
+import { initializeLikeCounts } from '@/store/features/trackSlice';
 import { useParams } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { toast } from 'react-toastify';
+import { useAppDispatch, useAppSelector } from '@/store/store';
 
 const CategoryPage = () => {
   const [tracks, setTracks] = useState<Track[]>([]);
@@ -13,6 +15,8 @@ const CategoryPage = () => {
   const [isLoading, setIsLoading] = useState(true);
   const [message, setMessage] = useState('');
   const params = useParams<{ id: string }>();
+  const dispatch = useAppDispatch();
+  const sessionVersion = useAppSelector((state) => state.auth.sessionVersion);
 
   useEffect(() => {
     let active = true;
@@ -35,6 +39,7 @@ const CategoryPage = () => {
           .filter((track) => track != undefined);
 
         setTracks(selectedTracks);
+        dispatch(initializeLikeCounts(selectedTracks));
         setTitle(selection.name ?? 'Подборка');
       })
       .catch(() => {
@@ -52,7 +57,7 @@ const CategoryPage = () => {
     return () => {
       active = false;
     };
-  }, [params.id]);
+  }, [params.id, dispatch, sessionVersion]);
 
   return (
     <Centerblock

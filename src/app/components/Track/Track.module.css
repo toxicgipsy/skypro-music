@@ -7,7 +7,10 @@
 
 .playlist__track {
   display: grid;
-  grid-template-columns: minmax(0, 447fr) minmax(0, 321fr) minmax(0, 245fr) 90px;
+  grid-template-columns: minmax(0, 447fr) minmax(0, 321fr) minmax(
+      0,
+      245fr
+    ) 140px;
   gap: 16px;
   -webkit-box-orient: horizontal;
   -webkit-box-direction: normal;
@@ -113,9 +116,10 @@
 }
 
 .track__time {
-  display: flex;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 44px;
   align-items: center;
-  justify-content: flex-end;
+  gap: 14px;
   white-space: nowrap;
 }
 
@@ -131,12 +135,50 @@
   flex-shrink: 0;
   width: 14px;
   height: 12px;
-  margin-right: 17px;
+  margin-right: 0;
   fill: transparent;
   stroke: #696969;
 }
 
+.likeActive {
+  fill: #b672ff;
+  stroke: #b672ff;
+}
+
+.likeButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  justify-self: end;
+  gap: 6px;
+  flex-shrink: 0;
+  padding: 0;
+  background: transparent;
+  border: none;
+  color: #b0b0b0;
+  font: inherit;
+  font-size: 12px;
+  line-height: 20px;
+  cursor: pointer;
+}
+
+.likeButton svg {
+  flex-shrink: 0;
+}
+
+.likeCount {
+  min-width: 3ch;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.likeButton:disabled {
+  opacity: 0.5;
+  cursor: wait;
+}
+
 .track__time_text {
+  font-variant-numeric: tabular-nums;
   font-style: normal;
   font-weight: 400;
   font-size: 16px;
