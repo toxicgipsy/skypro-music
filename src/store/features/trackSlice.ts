@@ -200,10 +200,6 @@ const trackSlice = createSlice({
       }
 
       const previousTrack = activePlaylist[currentIndex - 1];
-      if (!previousTrack) {
-        return;
-      }
-
       state.currentTrack = previousTrack;
       state.isPlaying = true;
     },

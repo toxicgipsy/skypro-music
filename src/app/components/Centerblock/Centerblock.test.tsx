@@ -30,6 +30,19 @@ beforeEach(() => {
 });
 
 describe('Centerblock', () => {
+  test('Закрывает фильтр при повторном нажатии на его кнопку', () => {
+    renderWithStore(<Centerblock tracks={tracks} />);
+    const button = screen.getByRole('button', { name: 'исполнителю' });
+
+    fireEvent.click(button);
+    expect(screen.getByText('Alice')).toBeVisible();
+
+    fireEvent.click(button);
+    expect(screen.queryByText('Alice')).not.toBeInTheDocument();
+    expect(button).not.toHaveClass('active');
+    expect(getResultNames()).toEqual(['Forest', 'Sea', 'Fire']);
+  });
+
   test('Показывает исходные треки и заголовок по умолчанию', () => {
     renderWithStore(<Centerblock tracks={tracks} />);
 
