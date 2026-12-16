@@ -2,13 +2,15 @@
 
 import classNames from 'classnames';
 import styles from './Search.module.css';
-import { useState } from 'react';
+import { useAppDispatch, useAppSelector } from '@/store/store';
+import { setSearchQuery } from '@/store/features/trackSlice';
 
 const Search = () => {
-  const [searchInput, setSearchInput] = useState('');
+  const dispatch = useAppDispatch();
+  const searchQuery = useAppSelector((state) => state.tracks.searchQuery);
 
   const onSearchInput = (e: React.ChangeEvent<HTMLInputElement>) => {
-    setSearchInput(e.target.value);
+    dispatch(setSearchQuery(e.target.value));
   };
 
   return (
@@ -22,6 +24,7 @@ const Search = () => {
         placeholder="Поиск"
         name="search"
         onChange={onSearchInput}
+        value={searchQuery}
       />
     </div>
   );

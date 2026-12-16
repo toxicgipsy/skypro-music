@@ -11,6 +11,11 @@ type TrackState = {
   favoritesStatus: 'idle' | 'loading' | 'succeeded' | 'failed';
   pendingLikeIds: number[];
   likeCounts: Record<number, number>;
+  pagePlaylist: Track[];
+  selectedAuthors: string[];
+  selectedGenres: string[];
+  searchQuery: string;
+  sortOrder: 'default' | 'newest' | 'oldest';
 };
 
 const initialState: TrackState = {
@@ -23,6 +28,11 @@ const initialState: TrackState = {
   favoritesStatus: 'idle',
   pendingLikeIds: [],
   likeCounts: {},
+  pagePlaylist: [],
+  selectedAuthors: [],
+  selectedGenres: [],
+  searchQuery: '',
+  sortOrder: 'default',
 };
 
 type ChangeLikeCountPayload = {
@@ -53,6 +63,42 @@ const trackSlice = createSlice({
       action: PayloadAction<TrackState['favoritesStatus']>,
     ) => {
       state.favoritesStatus = action.payload;
+    },
+    setPagePlaylist: (state, action: PayloadAction<Track[]>) => {
+      state.pagePlaylist = action.payload;
+    },
+    setFilterAuthors: (state, action: PayloadAction<string>) => {
+      const author = action.payload;
+      if (state.selectedAuthors.includes(author)) {
+        state.selectedAuthors = state.selectedAuthors.filter(
+          (selectedAuthor) => selectedAuthor !== author,
+        );
+      } else {
+        state.selectedAuthors.push(author);
+      }
+    },
+    setFilterGenres: (state, action: PayloadAction<string>) => {
+      const genre = action.payload;
+
+      if (state.selectedGenres.includes(genre)) {
+        state.selectedGenres = state.selectedGenres.filter(
+          (selectedGenre) => selectedGenre !== genre,
+        );
+      } else {
+        state.selectedGenres.push(genre);
+      }
+    },
+    setSearchQuery: (state, action: PayloadAction<string>) => {
+      state.searchQuery = action.payload;
+    },
+    setSortOrder: (state, action: PayloadAction<TrackState['sortOrder']>) => {
+      state.sortOrder = action.payload;
+    },
+    resetFilters: (state) => {
+      state.selectedAuthors = [];
+      state.selectedGenres = [];
+      state.searchQuery = '';
+      state.sortOrder = 'default';
     },
     addLikedTrack: (state, action: PayloadAction<Track>) => {
       if (
@@ -170,6 +216,12 @@ export const {
   setIsPlaying,
   setCurrentPlaylist,
   setNextTrack,
+  setPagePlaylist,
+  setFilterAuthors,
+  setFilterGenres,
+  setSearchQuery,
+  setSortOrder,
+  resetFilters,
   toggleShuffle,
   setPreviousTrack,
   setFavoriteTracks,

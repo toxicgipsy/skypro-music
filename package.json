@@ -6,6 +6,9 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
+    "test": "jest",
+    "test:watch": "jest --watch",
+    "test:coverage": "jest --coverage",
     "lint": "eslint .",
     "format": "prettier --write \"**/*.{js,jsx,ts,tsx,css,scss,json,md}\"",
     "lint:fix": "eslint . --fix"
@@ -23,6 +26,10 @@
     "react-toastify": "^11.2.0"
   },
   "devDependencies": {
+    "@testing-library/dom": "^10.4.2",
+    "@testing-library/jest-dom": "^8.0.0",
+    "@testing-library/react": "^16.3.3",
+    "@types/jest": "^30.0.0",
     "@types/node": "^20",
     "@types/react": "19.2.18",
     "@types/react-dom": "19.2.4",
@@ -31,6 +38,8 @@
     "eslint": "^9.39.5",
     "eslint-config-next": "16.3.0",
     "eslint-plugin-prettier": "^5.5.6",
+    "jest": "^30.5.2",
+    "jest-environment-jsdom": "^30.5.2",
     "prettier": "3.9.6",
     "typescript": "^5"
   },

@@ -37,6 +37,13 @@ export type User = {
   username: string;
 };
 
+export type TrackFilters = {
+  selectedAuthors: string[];
+  selectedGenres: string[];
+  searchQuery: string;
+  sortOrder: 'default' | 'newest' | 'oldest';
+};
+
 export type FilterKey = 'author' | 'genre';
 
 export type FilterName = 'author' | 'year' | 'genre';
@@ -47,4 +54,6 @@ export type FilterItemProps = {
   activeFilter: FilterName | null;
   nameFilter: FilterName;
   options: string[];
+  onSelect: (option: string) => void;
+  selectedOptions: string[];
 };
