@@ -1,36 +1,72 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Skypro Music
 
-## Getting Started
+Музыкальный плеер с каталогом треков, тематическими подборками и избранным. Учебный проект на React, Next.js и TypeScript.
 
-First, run the development server:
+## Возможности
+
+- Регистрация, вход в аккаунт, восстановление сессии и выход.
+- Каталог треков и страницы подборок с данными из API.
+- Поиск по началу названия без учёта регистра.
+- Комбинированная фильтрация по исполнителям и жанрам, сортировка по дате выпуска.
+- Сброс условий поиска и фильтрации при переходе между страницами.
+- Воспроизведение, пауза, переключение треков, перемешивание и повтор трека.
+- Управление громкостью, отображение времени и перемотка.
+- Лайки в списке и плеере, синхронизация избранного с сервером.
+- Обновление access-токена и повтор запроса при ошибке авторизации.
+- Скелетоны загрузки и уведомления об ошибках.
+
+## Технологии
+
+- React и Next.js App Router.
+- TypeScript, Redux Toolkit и React Redux.
+- Axios для запросов к API.
+- CSS Modules для стилей.
+- React Loading Skeleton и React Toastify.
+- Jest, React Testing Library и jest-dom для тестирования.
+- ESLint и Prettier для проверки и форматирования кода.
+
+## Запуск
+
+Потребуются Node.js и npm. Команды выполняются в корне репозитория.
 
 ```bash
+npm ci
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Приложение доступно по адресу [http://localhost:3000](http://localhost:3000). Главная страница — `/music/main`, вход — `/auth/signin`, регистрация — `/auth/signup`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Данные и аудиофайлы загружаются из внешнего API. Для них требуется подключение к сети. При сборке шрифт Montserrat загружается через Google Fonts.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Проверки
 
-## Learn More
+```bash
+npm test
+npm run test:watch
+npm run test:coverage
+npm run lint
+npx tsc --noEmit
+```
 
-To learn more about Next.js, take a look at the following resources:
+Тесты проверяют фильтрацию, сортировку, обработку ошибок API, форматирование времени, получение уникальных значений, редьюсеры авторизации и плеера, а также взаимодействие с поиском и фильтрами в компонентах.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+HTML-отчёт о покрытии создаётся в `coverage/lcov-report/index.html`.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Production-сборка
 
-## Deploy on Vercel
+```bash
+npm run build
+npm start
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Структура проекта
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- `src/app` — страницы, общие Layout, компоненты и запросы к API.
+- `src/store` — Redux-хранилище и редьюсеры.
+- `src/hooks` — переиспользуемые хуки.
+- `src/utils` — утилиты и обработка сессии.
+- `src/sharedTypes` — общие типы данных и свойств компонентов.
+- `src/test` — тестовые данные и вспомогательные средства тестирования.
+- `public` — изображения, иконки и шрифты.
+
+Тесты расположены рядом с проверяемыми модулями в файлах `.test.ts` и `.test.tsx`.
