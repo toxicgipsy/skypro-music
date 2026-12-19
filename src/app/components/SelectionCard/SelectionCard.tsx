@@ -35,7 +35,7 @@ const SelectionCard = ({ id, src, title }: SelectionCardProps) => {
           alt={title}
           fill
           sizes="250px"
-          loading={id === 2 ? 'eager' : 'lazy'}
+          loading="eager"
           className={styles.image}
           style={{ opacity: isLoading ? 0 : 1 }}
           onLoad={() => setIsLoading(false)}

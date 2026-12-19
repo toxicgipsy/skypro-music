@@ -8,6 +8,11 @@ import Filter from '@components/Filter/Filter';
 import { CenterblockProps } from '@/sharedTypes/sharedTypes';
 import Skeleton from 'react-loading-skeleton';
 import PlaylistSkeleton from '../PlaylistSkeleton/PlaylistSkeleton';
+import filterTracks from '@/utils/filterTracks';
+import { useAppDispatch, useAppSelector } from '@/store/store';
+import { usePathname } from 'next/navigation';
+import { useEffect } from 'react';
+import { resetFilters } from '@/store/features/trackSlice';
 
 const Centerblock = ({
   tracks,
@@ -15,6 +20,26 @@ const Centerblock = ({
   isLoading = false,
   message,
 }: CenterblockProps) => {
+  const selectedAuthors = useAppSelector(
+    (state) => state.tracks.selectedAuthors,
+  );
+  const selectedGenres = useAppSelector((state) => state.tracks.selectedGenres);
+  const searchQuery = useAppSelector((state) => state.tracks.searchQuery);
+  const sortOrder = useAppSelector((state) => state.tracks.sortOrder);
+  const dispatch = useAppDispatch();
+  const pathname = usePathname();
+
+  useEffect(() => {
+    dispatch(resetFilters());
+  }, [pathname, dispatch]);
+
+  const filteredTracks = filterTracks(tracks, {
+    selectedAuthors,
+    selectedGenres,
+    searchQuery,
+    sortOrder,
+  });
+
   return (
     <div className={classNames(styles.main__centerblock)}>
       <Search />
@@ -40,7 +65,7 @@ const Centerblock = ({
           ))}
         </div>
       ) : (
-        <Filter tracks={tracks} />
+        <Filter key={pathname} tracks={tracks} />
       )}
 
       <div className={styles.centerblock__content}>
@@ -64,10 +89,10 @@ const Centerblock = ({
           <PlaylistSkeleton />
         ) : message ? (
           <p role="status">{message}</p>
-        ) : tracks.length === 0 ? (
-          <p>В этом списке нет треков</p>
+        ) : filteredTracks.length === 0 ? (
+          <p role="status">Нет подходящих треков</p>
         ) : (
-          <Playlist tracks={tracks} />
+          <Playlist tracks={filteredTracks} />
         )}
       </div>
     </div>

@@ -30,6 +30,11 @@
   outline-offset: 3px;
 }
 
+.filter__list li.selected {
+  color: '#b672ff';
+  text-decoration: underline;
+}
+
 .active {
   color: #ad61ff;
   border-color: #ad61ff;

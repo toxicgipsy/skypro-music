@@ -1,5 +1,6 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  agentRules: false,
   devIndicators: false,
   allowedDevOrigins: ['192.168.68.57'],
 

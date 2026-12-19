@@ -8,6 +8,8 @@ const FilterItem = ({
   activeFilter,
   nameFilter,
   options,
+  onSelect,
+  selectedOptions,
 }: FilterItemProps) => {
   return (
     <div className={classNames(styles.filter__item)}>
@@ -24,7 +26,15 @@ const FilterItem = ({
         <div className={classNames(styles.filter__dropdown)}>
           <ul className={classNames(styles.filter__list)}>
             {options.map((option) => (
-              <li key={option}>{option}</li>
+              <li
+                key={option}
+                onClick={() => onSelect(option)}
+                className={classNames({
+                  [styles.selected]: selectedOptions.includes(option),
+                })}
+              >
+                {option}
+              </li>
             ))}
           </ul>
         </div>
